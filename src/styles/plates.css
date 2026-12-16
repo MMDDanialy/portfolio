@@ -1,0 +1,331 @@
+/* ==========================================================================
+   SVG plates — Luminous Blueprint Stages (Obsidian & Mineral Glass)
+   ========================================================================== */
+
+.blueprint-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+/* Dark Obsidian Blueprint Stage — Flagships, Hero Dial, Inspection Modal */
+.blueprint-stage--dark {
+  --color-ink: #eef7f6;
+  --color-muted: #93b3ae;
+  --color-line: rgba(145, 213, 206, 0.18);
+  --color-line-strong: rgba(145, 213, 206, 0.42);
+  --color-signal: #5eead4;
+  --color-signal-soft: rgba(94, 234, 212, 0.13);
+  --color-surface: rgba(13, 29, 27, 0.92);
+  --color-paper: #0b1413;
+  --color-status-progress-fg: #ff9f76;
+  --color-status-progress-bg: rgba(255, 159, 118, 0.14);
+  --color-status-active-fg: #5eead4;
+
+  background:
+    radial-gradient(circle at 80% 18%, rgba(20, 133, 125, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 18% 85%, rgba(184, 59, 10, 0.14) 0%, transparent 50%),
+    linear-gradient(180deg, #0d1a18 0%, #091211 100%);
+  border: 1px solid rgba(145, 213, 206, 0.16);
+}
+
+.blueprint-stage--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(145, 213, 206, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.55;
+}
+
+/* Light Mineral Glass Blueprint Stage — Standard Project Cards */
+.blueprint-stage--light {
+  --color-ink: #112422;
+  --color-muted: #4b625e;
+  --color-line: rgba(0, 69, 65, 0.14);
+  --color-line-strong: rgba(0, 69, 65, 0.34);
+  --color-signal: #005b55;
+  --color-signal-soft: rgba(0, 117, 106, 0.11);
+  --color-surface: rgba(255, 255, 255, 0.92);
+
+  background:
+    radial-gradient(circle at 85% 20%, rgba(20, 133, 125, 0.11) 0%, transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(255, 224, 212, 0.42) 0%, transparent 55%),
+    linear-gradient(180deg, #f7faf8 0%, #edf3f0 100%);
+  border-block-end: 1px solid var(--color-glass-border);
+}
+
+.blueprint-stage--light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 69, 65, 0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.65;
+}
+
+.dg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dg text {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  user-select: none;
+  -webkit-user-select: none;
+  text-rendering: geometricPrecision;
+}
+
+.dg .dg-t {
+  font-size: 8.8px;
+  letter-spacing: 0.03em;
+  fill: var(--color-muted);
+}
+
+.dg .dg-t-sm {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  fill: var(--color-muted);
+}
+
+.dg .dg-t-ink {
+  fill: var(--color-ink);
+}
+
+.dg .dg-t-signal {
+  fill: var(--color-signal);
+}
+
+.dg .dg-t-amber {
+  fill: var(--color-status-progress-fg);
+}
+
+.dg .dg-t-green {
+  fill: var(--color-status-active-fg);
+}
+
+.dg .dg-t-faint {
+  fill: var(--color-line-strong);
+}
+
+.dg .dg-t-tight {
+  letter-spacing: 0.01em;
+}
+
+.dg .dg-b {
+  font-family: var(--font-sans);
+  font-size: 10.8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  fill: var(--color-ink);
+}
+
+.dg .dg-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: var(--color-ink);
+}
+
+.dg .dg-num-sm {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  fill: var(--color-ink);
+}
+
+.dg .dg-s,
+.dg text.dg-s {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  fill: var(--color-ink);
+}
+
+.dg text.dg-s--lg {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+/* boxes */
+.dg-box {
+  fill: var(--color-surface);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.2;
+}
+
+.dg-box-ink {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.3;
+}
+
+.dg-box-signal {
+  fill: var(--color-surface);
+  stroke: var(--color-signal);
+  stroke-width: 1.6;
+}
+
+.dg-faint {
+  opacity: 0.55;
+}
+
+/* strokes */
+.dg-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.25;
+}
+
+.dg-thin {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1.1;
+}
+
+.dg-mesh {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.dg-dash {
+  stroke-dasharray: 3 4;
+}
+
+.dg-dash-box {
+  stroke-dasharray: 5 4;
+}
+
+.dg-signal {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 1.6;
+}
+
+.dg-arrow-head {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.25;
+}
+
+.dg-signal--hair {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.dg-signal-dash {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 1.45;
+  stroke-dasharray: 4 4;
+}
+
+.dg-amber-dash {
+  fill: none;
+  stroke: var(--color-status-progress-fg);
+  stroke-width: 1.45;
+  stroke-dasharray: 4 4;
+}
+
+/* fills */
+.dg-fill-signal {
+  fill: var(--color-signal);
+}
+
+.dg-fill-ink {
+  fill: var(--color-ink);
+}
+
+.dg-fill-amber {
+  fill: var(--color-status-progress-fg);
+}
+
+.dg-fill-soft {
+  fill: var(--color-signal-soft);
+}
+
+.dg-fill-paper {
+  fill: var(--color-surface);
+}
+
+.dg-liquid {
+  fill: var(--color-signal-soft);
+  opacity: 0.92;
+}
+
+.dg-pill-amber {
+  fill: var(--color-status-progress-bg);
+  stroke: var(--color-status-progress-fg);
+  stroke-width: 1;
+}
+
+.dg-joint {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+
+/* dial */
+.dg-ring {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  opacity: 0.85;
+}
+
+.dg-ring--dashed {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.9;
+}
+
+.dg-reticle {
+  opacity: 0.45;
+}
+
+.dg-tick {
+  stroke: var(--color-line-strong);
+  stroke-width: 1.1;
+}
+
+.dg-tick-major {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  opacity: 0.72;
+}
+
+.dg-orbit {
+  transform-box: view-box;
+  transform-origin: 220px 180px;
+  animation: dg-spin 16s linear infinite;
+}
+
+.dg-orbit--slow {
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+
+@keyframes dg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-orbit {
+    animation: none !important;
+  }
+}

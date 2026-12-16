@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Mira × Stitch Luminous Liquid-Glass Studio — Design Tokens (Day & Night)
+   ========================================================================== */
+
+:root {
+  /* Direction (flip to -1 for RTL) */
+  --dir-sign: 1;
+
+  /* Atmospheric Mineral-Glass Light Palette (Day) */
+  --color-paper: #eef3f0;
+  --color-paper-tint: #e4ece7;
+  --color-surface: rgba(255, 255, 255, 0.56);
+  --color-surface-strong: rgba(255, 255, 255, 0.78);
+  --color-surface-solid: #ffffff;
+  --color-surface-subtle: rgba(235, 243, 239, 0.55);
+  --color-surface-inverse: #0b1413;
+  --color-surface-obsidian: #0f1c1a;
+
+  /* Liquid Glass Sheen */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 52%,
+    rgba(240, 248, 245, 0.54) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  --glass-header-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(246, 251, 249, 0.58) 100%
+  );
+  --glass-modal-bg: linear-gradient(
+    160deg,
+    rgba(252, 254, 253, 0.88) 0%,
+    rgba(241, 248, 245, 0.82) 100%
+  );
+  --glass-blur: blur(26px) saturate(180%);
+
+  /* Ink & Hierarchy */
+  --color-ink: #101918;
+  --color-ink-2: #2a3735;
+  --color-muted: #4b5b58;
+  --color-subtle: #62726f;
+
+  /* Hairlines & Specular Glass Borders */
+  --color-line: rgba(16, 25, 24, 0.09);
+  --color-line-strong: rgba(0, 69, 65, 0.28);
+  --color-glass-edge: rgba(255, 255, 255, 0.92);
+  --color-glass-inner: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(0, 69, 65, 0.14);
+
+  /* Brand Signals — Deep Emerald Teal + Burnt Copper Accent */
+  --color-signal: #004541;
+  --color-signal-hover: #0a5e59;
+  --color-signal-active: #003330;
+  --color-signal-vivid: #14857d;
+  --color-signal-soft: rgba(0, 69, 65, 0.09);
+  --color-signal-glow: rgba(20, 133, 125, 0.24);
+
+  --color-accent: #b83b0a;
+  --color-accent-soft: rgba(255, 232, 222, 0.82);
+  --color-accent-border: rgba(184, 59, 10, 0.24);
+
+  /* On Dark / Obsidian Blueprint Surfaces */
+  --color-paper-on-dark: #f2f7f6;
+  --color-muted-on-dark: #94aba7;
+  --color-line-on-dark: rgba(145, 213, 206, 0.16);
+  --color-line-strong-on-dark: rgba(145, 213, 206, 0.34);
+  --color-signal-on-dark: #6ee2d8;
+  --color-accent-on-dark: #ff9f76;
+
+  /* Semantic Status */
+  --color-status-active-fg: #00544c;
+  --color-status-active-bg: rgba(0, 117, 106, 0.12);
+  --color-status-progress-fg: #9c380b;
+  --color-status-progress-bg: rgba(184, 59, 10, 0.12);
+  --color-status-neutral-fg: #3a4745;
+  --color-status-neutral-bg: rgba(17, 24, 23, 0.08);
+
+  /* Typography */
+  --font-display:
+    "Wix Madefor Display", "Instrument Sans", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans:
+    "Instrument Sans", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-display-xl: clamp(2.5rem, 5vw, 4.1rem);
+  --text-display-l: clamp(2rem, 3.7vw, 3.1rem);
+  --text-display-m: clamp(1.6rem, 2.7vw, 2.3rem);
+  --text-title-l: clamp(1.22rem, 1.55vw, 1.5rem);
+  --text-title-m: clamp(1.04rem, 1.25vw, 1.18rem);
+  --text-body-l: 1.08rem;
+  --text-body: 0.98rem;
+  --text-body-s: 0.875rem;
+  --text-meta: 0.76rem;
+  --text-micro: 0.69rem;
+
+  /* Layout */
+  --shell-max: 1280px;
+  --page-pad: 36px;
+  --gutter: 24px;
+  --header-h: 76px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --section-pad: 108px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 380ms;
+  --dur-slow: 820ms;
+
+  /* Liquid Glass & Studio Elevation */
+  --shadow-glass:
+    0 1px 0 var(--color-glass-edge) inset,
+    0 0 0 1px var(--color-glass-inner) inset,
+    0 2px 4px rgba(0, 35, 33, 0.04),
+    0 18px 42px -12px rgba(0, 42, 39, 0.1);
+  --shadow-glass-hover:
+    0 1px 0 var(--color-glass-edge) inset,
+    0 0 0 1px var(--color-glass-inner) inset,
+    0 6px 16px rgba(0, 35, 33, 0.07),
+    0 28px 56px -14px rgba(0, 58, 54, 0.16);
+  --shadow-obsidian:
+    0 1px 0 rgba(145, 213, 206, 0.2) inset,
+    0 24px 60px -16px rgba(4, 15, 14, 0.48);
+  --shadow-modal:
+    0 1px 0 var(--color-glass-edge) inset,
+    0 32px 90px -16px rgba(4, 18, 17, 0.36);
+}
+
+/* ==========================================================================
+   Night Theme — Deep Smoked Emerald-Obsidian Liquid Glass
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-paper: #070e0d;
+  --color-paper-tint: #0d1918;
+  --color-surface: rgba(15, 30, 28, 0.56);
+  --color-surface-strong: rgba(18, 36, 34, 0.78);
+  --color-surface-solid: #112220;
+  --color-surface-subtle: rgba(20, 40, 37, 0.54);
+  --color-surface-inverse: #050b0a;
+  --color-surface-obsidian: #0c1917;
+
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(24, 48, 45, 0.6) 0%,
+    rgba(13, 27, 25, 0.46) 55%,
+    rgba(18, 38, 35, 0.54) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    145deg,
+    rgba(30, 60, 56, 0.72) 0%,
+    rgba(16, 33, 31, 0.56) 100%
+  );
+  --glass-header-bg: linear-gradient(
+    135deg,
+    rgba(16, 33, 31, 0.74) 0%,
+    rgba(10, 22, 21, 0.58) 100%
+  );
+  --glass-modal-bg: linear-gradient(
+    160deg,
+    rgba(15, 31, 29, 0.92) 0%,
+    rgba(9, 20, 19, 0.88) 100%
+  );
+
+  --color-ink: #eef7f5;
+  --color-ink-2: #c9ddd9;
+  --color-muted: #93afa9;
+  --color-subtle: #78948e;
+
+  --color-line: rgba(145, 213, 206, 0.13);
+  --color-line-strong: rgba(94, 234, 212, 0.34);
+  --color-glass-edge: rgba(164, 235, 226, 0.22);
+  --color-glass-inner: rgba(145, 213, 206, 0.08);
+  --color-glass-border: rgba(145, 213, 206, 0.17);
+
+  --color-signal: #5eead4;
+  --color-signal-hover: #7ef2e0;
+  --color-signal-active: #38d9c0;
+  --color-signal-vivid: #5eead4;
+  --color-signal-soft: rgba(94, 234, 212, 0.12);
+  --color-signal-glow: rgba(94, 234, 212, 0.26);
+
+  --color-accent: #ff986e;
+  --color-accent-soft: rgba(255, 152, 110, 0.15);
+  --color-accent-border: rgba(255, 152, 110, 0.3);
+
+  --color-status-active-fg: #6ee7d4;
+  --color-status-active-bg: rgba(94, 234, 212, 0.14);
+  --color-status-progress-fg: #ffaa82;
+  --color-status-progress-bg: rgba(255, 152, 110, 0.15);
+  --color-status-neutral-fg: #b8ceca;
+  --color-status-neutral-bg: rgba(145, 213, 206, 0.11);
+
+  --shadow-glass:
+    0 1px 0 var(--color-glass-edge) inset,
+    0 0 0 1px var(--color-glass-inner) inset,
+    0 20px 48px -14px rgba(0, 0, 0, 0.56);
+  --shadow-glass-hover:
+    0 1px 0 rgba(164, 235, 226, 0.32) inset,
+    0 0 0 1px rgba(145, 213, 206, 0.14) inset,
+    0 28px 60px -14px rgba(0, 0, 0, 0.68);
+  --shadow-obsidian:
+    0 1px 0 rgba(164, 235, 226, 0.22) inset,
+    0 26px 64px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   Persian / RTL Typography Overrides
+   ========================================================================== */
+[dir="rtl"] {
+  --dir-sign: -1;
+  --font-display: "Vazirmatn", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Vazirmatn", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Vazirmatn", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Keep crisp monospace/Latin fonts on explicitly LTR technical elements (diagrams, chips, emails) */
+[dir="rtl"] [dir="ltr"] {
+  --font-display: "Wix Madefor Display", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Vazirmatn", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-pad: 28px;
+    --section-pad: 88px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-pad: 16px;
+    --gutter: 14px;
+    --section-pad: 54px;
+    --header-h: 62px;
+    --radius-xl: 24px;
+    --radius-lg: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-pad: 14px;
+    --section-pad: 46px;
+    --text-display-xl: clamp(1.95rem, 8vw, 2.55rem);
+    --text-display-l: clamp(1.55rem, 6.5vw, 2.1rem);
+    --text-display-m: clamp(1.3rem, 5.2vw, 1.65rem);
+    --text-body-l: 0.98rem;
+  }
+}

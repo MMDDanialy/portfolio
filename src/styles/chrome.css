@@ -1,0 +1,727 @@
+/* ==========================================================================
+   Chrome — Liquid-Glass Pill Header, Language Switch, Right-Edge Theme Droplet,
+   Mobile Sheet & Obsidian Footer
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 60;
+  padding-block: 14px 6px;
+  padding-inline: var(--page-pad);
+  pointer-events: none;
+}
+
+.header-pill {
+  position: relative;
+  pointer-events: auto;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 10px 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-header-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-glass-border);
+  box-shadow:
+    0 1px 0 var(--color-glass-edge) inset,
+    0 0 0 1px var(--color-glass-inner) inset,
+    0 14px 36px -12px rgba(0, 40, 38, 0.16);
+  overflow: hidden;
+}
+
+.header-progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  block-size: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-signal) 0%,
+    var(--color-signal-vivid) 75%,
+    var(--color-accent) 100%
+  );
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding-inline-end: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #004541 0%, #0d736d 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -2px rgba(0, 69, 65, 0.4);
+  flex: none;
+}
+
+[data-theme="dark"] .brand__mark {
+  background: linear-gradient(135deg, #5eead4 0%, #14b8a6 100%);
+  color: #061816;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+[dir="rtl"] .brand__name {
+  letter-spacing: 0;
+}
+
+.brand__role {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-muted);
+  letter-spacing: 0.03em;
+}
+
+[dir="rtl"] .brand__role {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.header-nav__link:hover {
+  color: var(--color-ink);
+  background: var(--color-signal-soft);
+}
+
+.header-nav__link.is-active {
+  color: var(--color-signal);
+  background: var(--color-signal-soft);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Segmented Glass Language Switcher (EN / فا) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 1px 0 var(--color-glass-edge) inset;
+}
+
+.lang-switch__btn {
+  min-width: 34px;
+  height: 30px;
+  padding-inline: 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.lang-switch__btn--fa {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 0.76rem;
+}
+
+.lang-switch__btn:hover {
+  color: var(--color-ink);
+}
+
+.lang-switch__btn.is-active {
+  background: var(--color-signal);
+  color: #ffffff;
+  box-shadow: 0 2px 8px -2px rgba(0, 69, 65, 0.45);
+}
+
+[data-theme="dark"] .lang-switch__btn.is-active {
+  color: #061816;
+}
+
+.header-cta {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 0.85rem;
+}
+
+.header-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.header-menu-btn:hover {
+  background: rgba(0, 69, 65, 0.16);
+}
+
+@media (max-width: 1020px) {
+  .header-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .header-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-block: 10px 4px;
+  }
+
+  .header-pill {
+    gap: 8px;
+    padding: 6px 8px 6px 10px;
+  }
+
+  .brand {
+    gap: 8px;
+    padding-inline-end: 2px;
+    min-width: 0;
+  }
+
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .brand__name {
+    font-size: 0.84rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand__role {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+    flex: none;
+  }
+
+  .lang-switch {
+    padding: 2px;
+  }
+
+  .lang-switch__btn {
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 7px;
+    font-size: 0.7rem;
+  }
+
+  .header-menu-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-menu-btn span {
+    display: none;
+  }
+
+  .header-menu-btn {
+    width: 34px;
+    padding: 0;
+  }
+}
+
+/* ==========================================================================
+   Right-Edge Liquid Droplet Notch — Day / Night Theme Switcher
+   One continuous waterdrop silhouette seamlessly fused to the right edge,
+   with true live Liquid-Glassmorphism (no parent filter breaking backdrop-filter).
+   ========================================================================== */
+.theme-droplet {
+  --droplet-rim-start: rgba(255, 255, 255, 0.96);
+  --droplet-rim-mid: rgba(0, 69, 65, 0.22);
+  --droplet-rim-end: rgba(255, 255, 255, 0.72);
+  --droplet-bevel-top: rgba(255, 255, 255, 0.85);
+  --droplet-bevel-bottom: rgba(94, 234, 212, 0.24);
+  position: fixed;
+  right: 0;
+  top: clamp(100px, 15vh, 148px);
+  z-index: 85;
+  direction: ltr;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-theme="dark"] .theme-droplet {
+  --droplet-rim-start: rgba(164, 235, 226, 0.52);
+  --droplet-rim-mid: rgba(94, 234, 212, 0.2);
+  --droplet-rim-end: rgba(255, 152, 110, 0.28);
+  --droplet-bevel-top: rgba(164, 235, 226, 0.34);
+  --droplet-bevel-bottom: rgba(94, 234, 212, 0.14);
+}
+
+/* Sibling ambient shadow layer (keeps parent filter-free so backdrop-filter works live) */
+.theme-droplet__shadow {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(-6px, 10px);
+  filter: blur(18px);
+  opacity: 0.9;
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+.theme-droplet__shadow path {
+  fill: rgba(0, 42, 39, 0.2);
+}
+
+.theme-droplet.is-open .theme-droplet__shadow {
+  transform: translate(-10px, 14px);
+  opacity: 1;
+}
+
+[data-theme="dark"] .theme-droplet__shadow path {
+  fill: rgba(0, 0, 0, 0.62);
+}
+
+/* True live Liquid-Glassmorphism fill clipped to the single continuous droplet path */
+.theme-droplet__glass {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 58% at 24% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 80% 88%, rgba(94, 234, 212, 0.18) 0%, transparent 65%),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(244, 250, 248, 0.3) 50%,
+      rgba(255, 255, 255, 0.44) 100%
+    );
+  backdrop-filter: blur(30px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(30px) saturate(210%) brightness(1.04);
+  transition: background 280ms var(--ease-out);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .theme-droplet__glass {
+  background:
+    radial-gradient(ellipse 70% 55% at 22% 18%, rgba(164, 235, 226, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 48% at 82% 86%, rgba(184, 59, 10, 0.14) 0%, transparent 65%),
+    linear-gradient(
+      155deg,
+      rgba(24, 52, 48, 0.44) 0%,
+      rgba(10, 22, 20, 0.34) 52%,
+      rgba(18, 42, 39, 0.48) 100%
+    );
+  backdrop-filter: blur(30px) saturate(200%) brightness(1.08);
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.08);
+}
+
+/* Continuous inner specular bevel & outer glass rim rendered from the exact same path */
+.theme-droplet__frame {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.theme-droplet__bevel {
+  stroke-width: 4.5;
+  opacity: 0.72;
+}
+
+.theme-droplet__stroke {
+  stroke-width: 1.3;
+}
+
+/* Resting single droplet indicator nestled at the heart of the curved bulb */
+.theme-droplet__indicator {
+  position: absolute;
+  left: 36px;
+  top: 46px;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 224, 194, 0.62) 100%
+  );
+  color: #b83b0a;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    0 2px 12px rgba(184, 59, 10, 0.24);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 260ms var(--ease-spring);
+}
+
+[data-theme="dark"] .theme-droplet__indicator {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(94, 234, 212, 0.36) 0%,
+    rgba(11, 28, 26, 0.94) 100%
+  );
+  color: #6ee7d4;
+  box-shadow:
+    inset 0 1px 2px rgba(164, 235, 226, 0.35),
+    0 2px 14px rgba(94, 234, 212, 0.3);
+}
+
+.theme-droplet.is-open .theme-droplet__indicator {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  pointer-events: none;
+}
+
+/* Expanded Day / Night selector pills seated concentrically inside the 60px capsule */
+.theme-droplet__controls {
+  position: absolute;
+  left: 13px;
+  right: 15px;
+  top: 50%;
+  transform: translate(10px, -50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-out) 60ms,
+    transform 320ms var(--ease-spring) 40ms;
+}
+
+.theme-droplet.is-open .theme-droplet__controls {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+
+.theme-droplet__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.theme-droplet__option:not(.is-active):hover {
+  color: var(--color-ink);
+  background: var(--color-signal-soft);
+}
+
+.theme-droplet__option.is-active {
+  background: var(--color-signal);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(0, 69, 65, 0.45);
+}
+
+[data-theme="dark"] .theme-droplet__option {
+  color: rgba(224, 242, 239, 0.82);
+}
+
+[data-theme="dark"] .theme-droplet__option:not(.is-active):hover {
+  color: #ffffff;
+  background: rgba(164, 235, 226, 0.14);
+}
+
+[data-theme="dark"] .theme-droplet__option.is-active {
+  background: var(--color-signal);
+  color: #061816;
+  box-shadow: 0 4px 14px -2px rgba(94, 234, 212, 0.42);
+}
+
+@media (max-width: 640px) {
+  .theme-droplet {
+    top: auto;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    transform: scale(0.86);
+    transform-origin: right bottom;
+  }
+
+  .footer-inner {
+    padding-block: 40px 84px;
+    gap: 26px;
+  }
+
+  .footer-brand__name {
+    font-size: 1.25rem;
+  }
+
+  .footer-pill {
+    padding: 8px 13px;
+    font-size: 0.82rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-droplet__indicator,
+  .theme-droplet__controls {
+    transition: none;
+  }
+}
+
+/* Mobile Glass Sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(6, 16, 15, 0.52);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--glass-modal-bg);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 20px 24px;
+  box-shadow: var(--shadow-modal);
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.sheet__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--color-status-neutral-bg);
+  color: var(--color-ink);
+}
+
+.sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-start: 14px;
+}
+
+.sheet__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.sheet__link:hover,
+.sheet__link.is-active {
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+}
+
+.sheet__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+/* Deep Obsidian Studio Footer */
+.site-footer {
+  margin-block-start: 48px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(20, 148, 138, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 88% 100%, rgba(184, 59, 10, 0.16) 0%, transparent 42%),
+    var(--color-surface-inverse);
+  color: var(--color-paper-on-dark);
+  border-block-start: 1px solid var(--color-line-on-dark);
+}
+
+.footer-inner {
+  padding-block: 56px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.footer-brand__name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.footer-brand__sub {
+  margin-block-start: 8px;
+  max-width: 440px;
+  font-size: var(--text-body-s);
+  color: var(--color-muted-on-dark);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line-on-dark);
+  color: var(--color-paper-on-dark);
+  font-size: var(--text-body-s);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.footer-pill:hover {
+  background: rgba(94, 234, 212, 0.14);
+  border-color: rgba(94, 234, 212, 0.4);
+  transform: translateY(-1px);
+}
+
+.footer-bottom {
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--color-line-on-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-muted-on-dark);
+}
+
+[dir="rtl"] .footer-bottom {
+  font-family: var(--font-sans);
+}
+
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-signal-on-dark);
+}
+
+.footer-top-link:hover {
+  text-decoration: underline;
+}
