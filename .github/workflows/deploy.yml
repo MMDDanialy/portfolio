@@ -1,4 +1,4 @@
-name: Deploy portfolio to Cloudflare Pages
+name: Deploy mohammad-daniali-portfolio to Cloudflare Pages
 
 on:
   push:
@@ -42,11 +42,11 @@ jobs:
             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects")"
 
-          if echo "$response" | jq -e '.success == true and (.result | any(.[]; .name == "portfolio"))' >/dev/null; then
-            echo "Cloudflare Pages project portfolio already exists."
+          if echo "$response" | jq -e '.success == true and (.result | any(.[]; .name == "mohammad-daniali-portfolio"))' >/dev/null; then
+            echo "Cloudflare Pages project mohammad-daniali-portfolio already exists."
           else
-            echo "Creating Cloudflare Pages project portfolio..."
-            bunx wrangler@4 pages project create portfolio --production-branch main
+            echo "Creating Cloudflare Pages project mohammad-daniali-portfolio..."
+            bunx wrangler@4 pages project create mohammad-daniali-portfolio --production-branch main
           fi
 
       - name: Deploy to Cloudflare Pages
@@ -54,5 +54,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=portfolio --branch=main
+          command: pages deploy dist --project-name=mohammad-daniali-portfolio --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
