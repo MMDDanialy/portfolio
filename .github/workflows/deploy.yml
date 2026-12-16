@@ -33,6 +33,22 @@ jobs:
       - name: Build site
         run: bun run build
 
+      - name: Ensure Cloudflare Pages project exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          response="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects")"
+
+          if echo "$response" | jq -e '.success == true and (.result | any(.[]; .name == "portfolio"))' >/dev/null; then
+            echo "Cloudflare Pages project portfolio already exists."
+          else
+            echo "Creating Cloudflare Pages project portfolio..."
+            bunx wrangler@4 pages project create portfolio --production-branch main
+          fi
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
