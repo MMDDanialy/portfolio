@@ -21,6 +21,11 @@ export default defineConfig({
     },
   },
   plugins: lazyPlugins(() => [react()]),
+  build: {
+    // The default CSS minifier collapses `backdrop-filter` + `-webkit-backdrop-filter`
+    // into the prefixed form only, which breaks live liquid-glass blur in Chromium/Firefox.
+    cssMinify: false,
+  },
   server: {
     allowedHosts: process.env.FREECODE_PREVIEW_HOST ? [process.env.FREECODE_PREVIEW_HOST] : [],
   },
