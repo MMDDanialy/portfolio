@@ -512,10 +512,8 @@
 
 @media (max-width: 640px) {
   .theme-droplet {
-    top: auto;
-    bottom: max(18px, env(safe-area-inset-bottom, 18px));
-    transform: scale(0.86);
-    transform-origin: right bottom;
+    transform: scale(0.9);
+    transform-origin: right top;
   }
 
   .footer-inner {
