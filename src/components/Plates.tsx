@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import type { DiagramId } from "../data/projects";
+import { usePrefersReducedMotion } from "../hooks/useUi";
 
 /* ==========================================================================
    Precision Engineering Schematics — 16:10 standardized viewBox (480×300)
@@ -24,105 +25,302 @@ function ArrowDefs({ id, color = "var(--color-signal)" }: { id: string; color?: 
   );
 }
 
-/* ------------------------------ 00 · Hero dial ------------------------------ */
+/* ---------------------- 00 · Hero flagship schematic ----------------------- */
 
-export function HeroDial() {
-  const nodes = [
-    { label: "01 · DETECT", x: 164, y: 50 },
-    { label: "02 · DIAGNOSE", x: 280, y: 166 },
-    { label: "03 · REPAIR", x: 164, y: 282 },
-    { label: "04 · VERIFY", x: 48, y: 166 },
-  ];
-  const ticks = Array.from({ length: 60 }, (_, i) => {
-    const angle = (i / 60) * Math.PI * 2;
-    const major = i % 5 === 0;
-    const r1 = 146;
-    const r2 = major ? 158 : 153;
-    return {
-      x1: 220 + Math.cos(angle) * r1,
-      y1: 180 + Math.sin(angle) * r1,
-      x2: 220 + Math.cos(angle) * r2,
-      y2: 180 + Math.sin(angle) * r2,
-      major,
-      key: i,
-    };
-  });
+/**
+ * Real architecture of the flagship research system (Fig. 01) rendered for the
+ * hero instrument: teacher → adaptive KD → student → edge target, plus the
+ * ongoing self-repair loop. Motion is a studio signal-flow choreography:
+ * glowing packets travel the exact pipes, ports flash on arrival, and the KD
+ * hub breathes with a soft scan beam + expanding ripples.
+ */
+export function HeroSchematic() {
+  const reduced = usePrefersReducedMotion();
+  const id = "arw-hero";
+  const packet = (
+    <radialGradient id="hero-spark-signal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#eafffb" stopOpacity="1" />
+      <stop offset="34%" stopColor="#5eead4" stopOpacity="0.95" />
+      <stop offset="100%" stopColor="#5eead4" stopOpacity="0" />
+    </radialGradient>
+  );
+  const packetAmber = (
+    <radialGradient id="hero-spark-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#fff1e8" stopOpacity="1" />
+      <stop offset="34%" stopColor="#ff986e" stopOpacity="0.95" />
+      <stop offset="100%" stopColor="#ff986e" stopOpacity="0" />
+    </radialGradient>
+  );
 
   return (
-    <svg className="dg dg--dial" viewBox="0 0 440 360" role="img" aria-labelledby="dg-hero-title">
+    <svg
+      className="dg dg--hero"
+      viewBox="0 0 480 300"
+      role="img"
+      aria-labelledby="dg-hero-title"
+    >
       <title id="dg-hero-title">
-        Instrument dial: detect, diagnose, repair, verify — the self-repair loop, in progress.
+        Self-Repairing Learning System: teacher YOLO11x distilled through an adaptive KD
+        engine into student YOLO11n, targeting Raspberry Pi 5 edge inference, with a
+        self-repair loop in progress.
       </title>
-      {ticks.map((t) => (
-        <line
-          key={t.key}
-          x1={t.x1}
-          y1={t.y1}
-          x2={t.x2}
-          y2={t.y2}
-          className={t.major ? "dg-tick-major" : "dg-tick"}
-        />
-      ))}
-      <circle cx="220" cy="180" r="112" className="dg-ring" />
-      <circle cx="220" cy="180" r="84" className="dg-ring dg-ring--dashed" />
-      <rect
-        x="141"
-        y="101"
-        width="158"
-        height="158"
-        className="dg-thin dg-dash dg-reticle"
-        transform="rotate(45 220 180)"
-      />
-      <path d="M220 30v14M220 316v14M70 180h14M356 180h14" className="dg-thin" />
+      <defs>
+        {packet}
+        {packetAmber}
+        <linearGradient id="hero-scan" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#5eead4" stopOpacity="0" />
+          <stop offset="50%" stopColor="#b9fff4" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#5eead4" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="hero-kd-clip">
+          <rect x="196" y="98" width="92" height="72" rx="8" />
+        </clipPath>
+      </defs>
+      <ArrowDefs id={id} />
 
-      {nodes.map((n) => (
-        <g key={n.label}>
-          <rect x={n.x} y={n.y} width="112" height="28" rx="6" className="dg-box" />
-          <text
-            x={n.x + 56}
-            y={n.y + 14}
-            dominantBaseline="central"
-            textAnchor="middle"
-            className="dg-t dg-t-ink"
-          >
-            {n.label}
-          </text>
+      {/* Subtle stage frame */}
+      <rect x="6" y="8" width="468" height="284" rx="10" className="dg-thin dg-faint" />
+
+      {/* KD hub ripples (behind boxes) */}
+      {!reduced && (
+        <g className="dg-hub-ripples" aria-hidden="true">
+          <circle cx="242" cy="134" r="44" className="dg-ripple" />
+          <circle cx="242" cy="134" r="44" className="dg-ripple dg-ripple--delay" />
         </g>
-      ))}
+      )}
 
-      <g className="dg-orbit">
-        <circle cx="220" cy="68" r="4.5" className="dg-fill-signal" />
+      {/* Teacher & Student */}
+      <rect x="24" y="34" width="128" height="60" rx="7" className="dg-box-ink" />
+      <text x="38" y="54" className="dg-t">
+        Teacher
+      </text>
+      <text x="38" y="77" className="dg-b">
+        YOLO11x
+      </text>
+
+      <text x="88" y="136" textAnchor="middle" className="dg-t">
+        P-DESTRE · PERSON
+      </text>
+
+      <rect x="24" y="168" width="128" height="60" rx="7" className="dg-box-ink" />
+      <text x="38" y="188" className="dg-t">
+        Student
+      </text>
+      <text x="38" y="211" className="dg-b">
+        YOLO11n
+      </text>
+
+      {/* Distillation paths: DFL + Feature */}
+      <path d="M152 64 L192 114" className="dg-signal" markerEnd={`url(#${id})`} />
+      <text x="180" y="74" textAnchor="middle" className="dg-t dg-t-signal">
+        DFL
+      </text>
+
+      <path d="M152 198 L192 152" className="dg-signal" markerEnd={`url(#${id})`} />
+      <text x="192" y="198" textAnchor="middle" className="dg-t dg-t-signal">
+        Feature
+      </text>
+
+      {/* Adaptive KD Hub */}
+      <rect x="196" y="98" width="92" height="72" rx="8" className="dg-box-signal dg-kd-box" />
+      {!reduced && (
+        <g clipPath="url(#hero-kd-clip)" aria-hidden="true">
+          <rect x="186" y="98" width="26" height="72" className="dg-scan" fill="url(#hero-scan)" />
+        </g>
+      )}
+      <text x="242" y="119" textAnchor="middle" className="dg-t dg-t-signal">
+        Adaptive
+      </text>
+      <line x1="212" y1="133" x2="272" y2="133" className="dg-signal dg-signal--hair" />
+      <text x="242" y="153" textAnchor="middle" className="dg-b dg-t-signal">
+        KD Engine
+      </text>
+
+      {/* Fork to detection output & edge target */}
+      <path d="M288 134 H316 V73 H336" className="dg-signal" markerEnd={`url(#${id})`} />
+      <path d="M316 134 V196 H336" className="dg-signal" markerEnd={`url(#${id})`} />
+
+      <rect x="340" y="42" width="118" height="62" rx="7" className="dg-box-ink" />
+      <text x="399" y="64" textAnchor="middle" className="dg-t">
+        Detection output
+      </text>
+      <text x="399" y="86" textAnchor="middle" className="dg-b">
+        PERSON
+      </text>
+
+      <rect x="340" y="162" width="118" height="80" rx="7" className="dg-box-ink" />
+      <text x="399" y="183" textAnchor="middle" className="dg-t">
+        Edge target
+      </text>
+      <text x="399" y="203" textAnchor="middle" className="dg-b">
+        Raspberry Pi 5
+      </text>
+      <text x="399" y="222" textAnchor="middle" className="dg-t">
+        single-class
+      </text>
+
+      {/* Self-repair feedback loop */}
+      <path d="M399 242 V268 H88 V236" className="dg-amber-dash" />
+      <path d="M83 241 L88 232 L93 241 Z" className="dg-fill-amber" />
+      <text x="248" y="284" textAnchor="middle" className="dg-t dg-t-amber">
+        Self-repair loop · in progress
+      </text>
+      {!reduced && <circle cx="170" cy="281" r="2.6" className="dg-live-dot" aria-hidden="true" />}
+
+      {/* Animated pipe flow (CSS dashes) */}
+      <path d="M152 64 L192 114" className="dg-flow" />
+      <path d="M152 198 L192 152" className="dg-flow dg-flow--delay" />
+      <path d="M288 134 H316 V73 H336" className="dg-flow dg-flow--delay" />
+      <path d="M316 134 V196 H336" className="dg-flow" />
+      <path d="M399 242 V268 H88 V236" className="dg-flow dg-flow--amber" />
+
+      {/* Port glow rings (behind packets) */}
+      <g aria-hidden="true">
+        <circle cx="152" cy="64" r="4" className="dg-port" />
+        <circle cx="152" cy="198" r="4" className="dg-port dg-port--d1" />
+        <circle cx="288" cy="134" r="4" className="dg-port dg-port--d2" />
+        <circle cx="336" cy="73" r="4" className="dg-port dg-port--d3" />
+        <circle cx="336" cy="196" r="4" className="dg-port dg-port--d3" />
+        <circle cx="88" cy="238" r="4" className="dg-port dg-port--amber" />
       </g>
-      <g className="dg-orbit dg-orbit--slow">
-        <circle cx="332" cy="180" r="2.6" className="dg-fill-signal" />
-      </g>
 
-      <text x="220" y="150" textAnchor="middle" className="dg-t">
-        Signal path
-      </text>
-      <text x="220" y="178" textAnchor="middle" className="dg-s dg-s--lg">
-        detect, diagnose,
-      </text>
-      <text x="220" y="203" textAnchor="middle" className="dg-s dg-s--lg">
-        repair, verify
-      </text>
-      <rect x="156" y="222" width="128" height="22" rx="11" className="dg-pill-amber" />
-      <text
-        x="220"
-        y="233"
-        dominantBaseline="central"
-        textAnchor="middle"
-        className="dg-t dg-t-amber"
-      >
-        Loop in progress
-      </text>
+      {!reduced && (
+        <g className="dg-packets" aria-hidden="true">
+          {/* DFL packet: Teacher → KD */}
+          <g>
+            <animateMotion
+              dur="1.8s"
+              begin="0s"
+              repeatCount="indefinite"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.42 0 0.28 1"
+            >
+              <mpath href="#hero-path-dfl" />
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.1;0.8;1"
+              dur="1.8s"
+              begin="0s"
+              repeatCount="indefinite"
+            />
+            <circle r="10" fill="url(#hero-spark-signal)" />
+            <circle r="2.8" fill="#eafffb" />
+          </g>
 
-      <text x="20" y="346" className="dg-t">
-        Fig. 00
-      </text>
-      <text x="420" y="346" textAnchor="end" className="dg-t">
-        Self-repairing learning system
-      </text>
+          {/* Feature packet: Student → KD */}
+          <g>
+            <animateMotion
+              dur="1.8s"
+              begin="0.9s"
+              repeatCount="indefinite"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.42 0 0.28 1"
+            >
+              <mpath href="#hero-path-feature" />
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.1;0.8;1"
+              dur="1.8s"
+              begin="0.9s"
+              repeatCount="indefinite"
+            />
+            <circle r="10" fill="url(#hero-spark-signal)" />
+            <circle r="2.8" fill="#eafffb" />
+          </g>
+
+          {/* KD → Detection output */}
+          <g>
+            <animateMotion
+              dur="1.5s"
+              begin="1.8s"
+              repeatCount="indefinite"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.4 0 0.3 1"
+            >
+              <mpath href="#hero-path-detect" />
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.1;0.82;1"
+              dur="1.5s"
+              begin="1.8s"
+              repeatCount="indefinite"
+            />
+            <circle r="10" fill="url(#hero-spark-signal)" />
+            <circle r="2.8" fill="#eafffb" />
+          </g>
+
+          {/* KD → Edge target */}
+          <g>
+            <animateMotion
+              dur="1.5s"
+              begin="1.8s"
+              repeatCount="indefinite"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.4 0 0.3 1"
+            >
+              <mpath href="#hero-path-edge" />
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.1;0.82;1"
+              dur="1.5s"
+              begin="1.8s"
+              repeatCount="indefinite"
+            />
+            <circle r="10" fill="url(#hero-spark-signal)" />
+            <circle r="2.8" fill="#eafffb" />
+          </g>
+
+          {/* Self-repair packet: Edge → Student */}
+          <g>
+            <animateMotion
+              dur="3.2s"
+              begin="2.6s"
+              repeatCount="indefinite"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.45 0 0.35 1"
+            >
+              <mpath href="#hero-path-loop" />
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.08;0.86;1"
+              dur="3.2s"
+              begin="2.6s"
+              repeatCount="indefinite"
+            />
+            <circle r="11" fill="url(#hero-spark-amber)" />
+            <circle r="3" fill="#fff1e8" />
+          </g>
+        </g>
+      )}
+
+      {/* Hidden geometry used as exact motion paths */}
+      <defs>
+        <path id="hero-path-dfl" d="M152 64 L192 114" />
+        <path id="hero-path-feature" d="M152 198 L192 152" />
+        <path id="hero-path-detect" d="M288 134 H316 V73 H336" />
+        <path id="hero-path-edge" d="M316 134 V196 H336" />
+        <path id="hero-path-loop" d="M399 242 V268 H88 V236" />
+      </defs>
     </svg>
   );
 }

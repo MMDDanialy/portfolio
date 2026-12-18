@@ -5,7 +5,7 @@ import { PROJECTS_FA, UI_COPY, type Lang } from "../data/i18n";
 import { PROJECTS } from "../data/projects";
 import { cx } from "../lib/classNames";
 import { ArrowDown, ArrowLeft, ArrowRight, CheckIcon, CopyIcon } from "../components/Icons";
-import { HeroDial } from "../components/Plates";
+import { HeroSchematic } from "../components/Plates";
 import { LinkButton } from "../components/ui";
 
 interface HeroProps {
@@ -100,7 +100,7 @@ export function Hero({ lang, onInspectProject }: HeroProps) {
               </div>
 
               <div className="blueprint-stage blueprint-stage--dark hero-dial-stage" dir="ltr">
-                <HeroDial />
+                <HeroSchematic />
               </div>
 
               <div className="hero-facts">

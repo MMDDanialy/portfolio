@@ -307,25 +307,194 @@
   opacity: 0.72;
 }
 
-.dg-orbit {
-  transform-box: view-box;
-  transform-origin: 220px 180px;
-  animation: dg-spin 16s linear infinite;
+/* ==========================================================================
+   Hero flagship choreography
+   Luminous packets (SMIL) ride the exact pipes; CSS adds flowing dashes,
+   port arrival flashes, KD hub ripples/scan beam and a live status pulse.
+   ========================================================================== */
+
+/* Flowing energy dashes along the pipes */
+.dg-flow {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 13;
+  opacity: 0.95;
+  pointer-events: none;
+  animation: dg-flow-run 1.15s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(94, 234, 212, 0.85));
 }
 
-.dg-orbit--slow {
-  animation-duration: 44s;
-  animation-direction: reverse;
+.dg-flow--delay {
+  animation-delay: -0.55s;
 }
 
-@keyframes dg-spin {
+.dg-flow--amber {
+  stroke: var(--color-status-progress-fg);
+  animation-duration: 1.7s;
+  filter: drop-shadow(0 0 4px rgba(255, 159, 118, 0.8));
+}
+
+@keyframes dg-flow-run {
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: -32;
+  }
+}
+
+/* KD hub breathing border + glow */
+.dg-kd-box {
+  animation: dg-kd-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes dg-kd-breathe {
+  0%,
+  100% {
+    stroke-width: 1.6;
+    filter: drop-shadow(0 0 2px rgba(94, 234, 212, 0.35));
+  }
+  50% {
+    stroke-width: 2.3;
+    filter: drop-shadow(0 0 9px rgba(94, 234, 212, 0.75));
+  }
+}
+
+/* KD hub expanding ripple rings */
+.dg-ripple {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dg-ripple 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.dg-ripple--delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes dg-ripple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.72);
+  }
+  70% {
+    opacity: 0.12;
+    transform: scale(1.32);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* Soft scan beam sweeping across the KD engine box */
+.dg-scan {
+  animation: dg-scan 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes dg-scan {
+  0%,
+  12% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  84%,
+  100% {
+    transform: translateX(116px);
+    opacity: 0;
+  }
+}
+
+/* Port arrival flashes */
+.dg-port {
+  fill: var(--color-signal);
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+  animation: dg-port-flash 2.4s ease-out infinite;
+}
+
+.dg-port--d1 {
+  animation-delay: 0.9s;
+}
+
+.dg-port--d2 {
+  animation-delay: 1.8s;
+}
+
+.dg-port--d3 {
+  animation-delay: 2.9s;
+}
+
+.dg-port--amber {
+  fill: var(--color-status-progress-fg);
+  animation-delay: 4.6s;
+}
+
+@keyframes dg-port-flash {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.75);
+    filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.95));
+  }
+  38% {
+    opacity: 0.35;
+    transform: scale(0.9);
+    filter: none;
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+}
+
+/* Live "in progress" status dot */
+.dg-live-dot {
+  fill: var(--color-status-progress-fg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dg-live-blink 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 159, 118, 0.9));
+}
+
+@keyframes dg-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.65);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dg-orbit {
+  .dg-flow,
+  .dg-kd-box,
+  .dg-ripple,
+  .dg-scan,
+  .dg-port,
+  .dg-live-dot {
     animation: none !important;
+  }
+
+  .dg-scan {
+    display: none;
   }
 }
