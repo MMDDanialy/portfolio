@@ -84,6 +84,22 @@ export function MailIcon(props: IconProps) {
   );
 }
 
+export function PhoneIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M5.2 3.5h2.4l1.2 3-1.5 1.1a9.5 9.5 0 0 0 4.1 4.1l1.1-1.5 3 1.2v2.4a1.6 1.6 0 0 1-1.7 1.6A12.2 12.2 0 0 1 3.6 5.2 1.6 1.6 0 0 1 5.2 3.5Z" />
+    </svg>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M10 3.5v8.8M6.2 8.9 10 12.7l3.8-3.8M4 16.5h12" />
+    </svg>
+  );
+}
+
 export function MenuIcon(props: IconProps) {
   return (
     <svg {...base(props)}>

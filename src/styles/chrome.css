@@ -196,6 +196,34 @@
   font-size: 0.85rem;
 }
 
+.header-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.header-resume svg {
+  flex: none;
+}
+
+.header-resume:hover {
+  background: var(--color-signal-soft);
+  border-color: var(--color-glass-border);
+  color: var(--color-signal);
+}
+
 .header-menu-btn {
   display: none;
   align-items: center;
@@ -216,7 +244,8 @@
 
 @media (max-width: 1020px) {
   .header-nav,
-  .header-cta {
+  .header-cta,
+  .header-resume {
     display: none;
   }
 
@@ -544,29 +573,57 @@
   }
 }
 
-/* Mobile Glass Sheet */
+/* ==========================================================================
+   Liquid-Glass Navigation Sheet (Index panel)
+   Uses the exact same glass recipe as the site's cards & floating header:
+   --glass-bg + --glass-blur + glass hairline borders + --shadow-glass.
+   ========================================================================== */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(6, 16, 15, 0.52);
+  background: rgba(7, 18, 17, 0.56);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding: 12px;
+  animation: sheetFade 200ms var(--ease-out) both;
+}
+
+@keyframes sheetFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .sheet {
+  position: relative;
   width: 100%;
   max-width: 480px;
-  background: var(--glass-modal-bg);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid var(--color-glass-border);
-  border-radius: var(--radius-xl);
   padding: 20px 20px 24px;
-  box-shadow: var(--shadow-modal);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
+  animation: sheetRise 320ms var(--ease-spring) both;
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .sheet__head {
@@ -592,37 +649,97 @@
   height: 34px;
   border-radius: var(--radius-pill);
   background: var(--color-status-neutral-bg);
+  border: 1px solid var(--color-glass-border);
   color: var(--color-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.sheet__close:hover {
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
 }
 
 .sheet__list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-block-start: 14px;
+  gap: 4px;
+  margin-block-start: 12px;
 }
 
 .sheet__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   font-weight: 500;
   color: var(--color-ink);
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-.sheet__link:hover,
+.sheet__link:hover {
+  background: var(--color-surface-subtle);
+}
+
 .sheet__link.is-active {
   background: var(--color-signal-soft);
   color: var(--color-signal);
+  font-weight: 600;
 }
 
 .sheet__num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--color-muted);
+}
+
+.sheet__resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 1px 0 var(--color-glass-edge) inset;
+  color: var(--color-ink);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.sheet__resume:hover {
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+}
+
+.sheet__resume-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet__resume-label svg {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-backdrop,
+  .sheet {
+    animation: none;
+  }
+
+  .sheet__resume,
+  .sheet__close {
+    transition: none;
+  }
 }
 
 /* Deep Obsidian Studio Footer */

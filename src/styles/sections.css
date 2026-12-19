@@ -1310,6 +1310,21 @@
   word-break: break-all;
 }
 
+.contact-dock__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-dock__detail + .contact-dock__detail {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--color-line-on-dark);
+}
+
+.contact-dock__detail .contact-dock__actions {
+  margin-block-start: 10px;
+}
+
 .contact-dock__actions {
   display: flex;
   flex-wrap: wrap;

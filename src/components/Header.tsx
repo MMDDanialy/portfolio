@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { SECTIONS } from "../data/contact";
+import { getResume, SECTIONS } from "../data/contact";
 import { UI_COPY, type Lang } from "../data/i18n";
 import { useScrollProgress } from "../hooks/useUi";
 import { cx } from "../lib/classNames";
-import { ArrowDown, CloseIcon, MenuIcon } from "./Icons";
+import { ArrowDown, CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 import { LinkButton } from "./ui";
 
 interface HeaderProps {
@@ -20,6 +20,7 @@ export function Header({ active, lang, onLangChange }: HeaderProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const copy = UI_COPY[lang];
+  const resume = getResume(lang);
 
   useEffect(() => {
     if (!open) return;
@@ -108,6 +109,18 @@ export function Header({ active, lang, onLangChange }: HeaderProps) {
               </button>
             </div>
 
+            <a
+              href={resume.href}
+              download={resume.filename}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-resume"
+              aria-label={copy.nav.resumeAria}
+            >
+              <DownloadIcon size={14} />
+              <span>{copy.nav.resume}</span>
+            </a>
+
             <LinkButton href="#work" variant="primary" className="header-cta">
               {copy.nav.exploreWork}
               <ArrowDown className="ico" size={14} />
@@ -180,6 +193,22 @@ export function Header({ active, lang, onLangChange }: HeaderProps) {
                 );
               })}
             </ul>
+
+            <a
+              href={resume.href}
+              download={resume.filename}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sheet__resume"
+              aria-label={copy.nav.resumeAria}
+              onClick={() => setOpen(false)}
+            >
+              <span className="sheet__resume-label">
+                <DownloadIcon size={15} />
+                <span>{copy.nav.resume}</span>
+              </span>
+              <span className="sheet__num tnum">PDF</span>
+            </a>
           </div>
         </div>
       )}

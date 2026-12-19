@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { CAPABILITY_DOMAINS, TOTAL_SKILLS } from "./capabilities";
-import { ELSEWHERE_LINKS, PROFILE, SECTIONS } from "./contact";
+import { ELSEWHERE_LINKS, PROFILE, RESUME_OPTIONS, SECTIONS, getResume } from "./contact";
 import {
   PROJECTS,
   getFigureNumber,
@@ -109,6 +109,18 @@ describe("Record, Contact & privacy guardrails", () => {
     ]);
   });
 
+  test("serves a language-aware public resume PDF (EN + FA) from root-stable paths", () => {
+    expect(getResume("en")).toEqual({
+      href: "/resume.pdf",
+      filename: "Mohammad-Daniali-Resume-EN.pdf",
+    });
+    expect(getResume("fa")).toEqual({
+      href: "/resume-fa.pdf",
+      filename: "Mohammad-Daniali-Resume-FA.pdf",
+    });
+    expect(RESUME_OPTIONS.map((r) => r.lang)).toEqual(["en", "fa"]);
+  });
+
   test("excludes private resume details and legacy image references", () => {
     const serialized = JSON.stringify({
       PROFILE,
@@ -119,6 +131,8 @@ describe("Record, Contact & privacy guardrails", () => {
     });
     expect(serialized).not.toContain("1386");
     expect(serialized).not.toContain("V3-E.jpg");
-    expect(serialized).not.toMatch(/\+98|\b09\d{9}\b/);
+    // Phone number is an explicitly approved public contact detail (owner request).
+    expect(PROFILE.phoneRaw).toBe("+989106118391");
+    expect(serialized).not.toMatch(/\b09\d{9}\b/);
   });
 });
