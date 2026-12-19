@@ -394,7 +394,7 @@ export const PROJECTS_FA: Record<string, ProjectTranslation> = {
     accessNote: "سرویس محلی / بدون مخزن عمومی",
     plateCaption: "ورود دسته‌ای خروجی‌های اکسل به دیتابیس SQLite و ارائه اندپوینت‌های FastAPI.",
   },
-  "smart-dimension": {
+  "smart-dimension-tool": {
     title: "ابزار اندازه‌گذاری هوشمند 3ds Max (Smart Dimension Tool)",
     kicker: "ابزار سه‌بعدی · اتوماسیون هندسه · نسخه v119",
     summary:
@@ -409,7 +409,7 @@ export const PROJECTS_FA: Record<string, ProjectTranslation> = {
     badges: ["بازبینی کد v119", "CAD / 3D"],
     plateCaption: "اتصال زنده اندازه‌گذاری‌ها به هندسه سه‌بعدی، خط‌کش و پنل اندازه‌گیری خودکار.",
   },
-  "smart-greenhouse": {
+  "arduino-smart-greenhouse": {
     title: "گلخانه هوشمند آردوینو (Arduino Smart Greenhouse)",
     kicker: "نمونه اولیه سخت‌افزار IoT · بینایی ماشین",
     summary:

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vite-plus/test";
 import { CAPABILITY_DOMAINS, TOTAL_SKILLS } from "./capabilities";
 import { ELSEWHERE_LINKS, PROFILE, RESUME_OPTIONS, SECTIONS, getResume } from "./contact";
+import { PROJECTS_FA } from "./i18n";
 import {
   PROJECTS,
   getFigureNumber,
@@ -28,6 +29,26 @@ describe("Selected Work data integrity", () => {
     for (const project of PROJECTS) {
       expect(project.cover).toMatch(/^\/images\/projects\/\d{2}-[a-z-]+\.webp$/);
     }
+  });
+
+  test("provides a complete Persian translation for every project slug", () => {
+    for (const project of PROJECTS) {
+      const fa = PROJECTS_FA[project.slug];
+      expect(fa, `missing Persian translation for ${project.slug}`).toBeDefined();
+      expect(fa.title.length).toBeGreaterThan(0);
+      expect(fa.summary.length).toBeGreaterThan(0);
+      expect(fa.description.length).toBeGreaterThan(0);
+      expect(fa.highlights.length).toBeGreaterThan(0);
+      expect(fa.badges.length).toBeGreaterThan(0);
+      expect(fa.badges.length).toBeGreaterThanOrEqual(project.badges.length);
+      expect(fa.plateCaption.length).toBeGreaterThan(0);
+      // Persian copy must actually contain Persian characters.
+      expect(fa.title).toMatch(/[\u0600-\u06FF]/);
+    }
+    // No orphan translation keys that would silently fall back to English.
+    expect(Object.keys(PROJECTS_FA).sort()).toEqual(
+      PROJECTS.map((p) => p.slug).sort(),
+    );
   });
 
   test("marks Self-Repairing Learning System as the sole flagship", () => {
